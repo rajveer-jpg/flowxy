@@ -1,0 +1,46 @@
+{
+  "name": "Flowxy nightly returns",
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Etc/UTC" },
+  "nodes": [
+    {
+      "id": "bf6a2686-f76c-4cfd-8c56-72b8f9636a80",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "f3bb4441-1946-464c-950f-eb71cbbcae51",
+      "name": "Nightly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 180],
+      "parameters": {
+        "rule": { "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 2, "triggerAtMinute": 0 }] }
+      }
+    },
+    {
+      "id": "c8932007-6894-4266-bdd6-7c25ba6e573f",
+      "name": "Refresh returns",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [300, 90],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "parameters": {
+        "method": "POST",
+        "url": "https://flowxy.example.com/api/jobs/returns",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "timeout": 240000, "redirect": { "redirect": { "followRedirects": false } } }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Refresh returns", "type": "main", "index": 0 }]] },
+    "Nightly Schedule": { "main": [[{ "node": "Refresh returns", "type": "main", "index": 0 }]] }
+  }
+}

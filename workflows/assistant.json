@@ -1,0 +1,44 @@
+{
+  "name": "Flowxy assistant",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "nodes": [
+    {
+      "id": "90e5297c-c49a-4597-9b62-daa418de678d",
+      "name": "When executed by another workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": { "values": [{ "name": "question", "type": "string" }] }
+      }
+    },
+    {
+      "id": "f535b056-9c0a-4823-8395-fa86d3c61cc3",
+      "name": "Ask Flowxy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://flowxy.example.com/api/jobs/ask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.question }) }}",
+        "options": { "timeout": 240000, "redirect": { "redirect": { "followRedirects": false } } }
+      }
+    }
+  ],
+  "connections": {
+    "When executed by another workflow": { "main": [[{ "node": "Ask Flowxy", "type": "main", "index": 0 }]] }
+  }
+}

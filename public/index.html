@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Flowxy</title>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/ui.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-priority" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></symbol>
+      <symbol id="icon-sidebar" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+      <symbol id="icon-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="icon-order" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7l8.7 5 8.7-5M12 22V12"/></symbol>
+      <symbol id="icon-draft" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Zm-1 0v6h6M8 13h8m-8 4h8"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M8 16v-3m5 3V8m5 8V5"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M8 2v4m8-4v4M3 10h18"/><rect x="3" y="4" width="18" height="18"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8M21 3v5h-5m5 4a9 9 0 0 1-15.4 6.4L3 16m0 5v-5h5"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-3 5 5 5-5m-5 5V3"/></symbol>
+    </svg>
+    <main class="sign-in" id="sign-in-screen" aria-labelledby="sign-in-title">
+      <section class="sign-in-card">
+        <div class="sign-in-brand" aria-label="Flowxy">
+          <span>Flowxy</span>
+          <span class="sign-in-brand-divider" aria-hidden="true"></span>
+          <span class="sign-in-brand-caption">Staff workspace</span>
+        </div>
+        <header class="sign-in-heading">
+          <h1 id="sign-in-title">Welcome back</h1>
+          <p class="sign-in-intro">Sign in to your Shopify operations desk.</p>
+        </header>
+        <form id="sign-in-form" method="post" action="/api/login" aria-describedby="sign-in-status">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none" maxlength="64" required>
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+            <button id="toggle-password" class="text-button" type="button" aria-controls="password" aria-label="Show password" hidden>Show</button>
+          </div>
+          <button class="primary sign-in-submit" type="submit" disabled>Sign in</button>
+        </form>
+        <p class="status" id="sign-in-status" role="status"></p>
+        <noscript>Enable JavaScript to use the staff desk.</noscript>
+        <p class="sign-in-footer">For authorized Flowxy staff</p>
+      </section>
+    </main>
+
+    <div id="desk" class="desk workspace" hidden>
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-header">
+          <p class="brand-name">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M3 8l3-5h12l3 5v13H3V8h18M12 3v5m-4 6 3 3 5-5"/></svg>
+            </span>
+            <span class="nav-text">Flowxy</span>
+          </p>
+          <button class="icon-button" id="sidebar-toggle" type="button" aria-controls="workspace-tabs" aria-expanded="true" aria-label="Collapse sidebar" data-tooltip="Collapse sidebar"><svg aria-hidden="true"><use href="#icon-sidebar"/></svg></button>
+        </div>
+        <div class="tabs" id="workspace-tabs" role="tablist" aria-label="Staff tools">
+          <button id="tab-overview" role="tab" type="button" aria-selected="true" aria-controls="view-overview" data-view="overview" aria-label="Overview" data-tooltip="Overview">
+            <svg aria-hidden="true"><use href="#icon-overview"/></svg><span class="nav-text">Overview</span>
+          </button>
+          <button id="tab-copilot" role="tab" type="button" aria-selected="false" aria-controls="view-copilot" data-view="copilot" aria-label="Ask assistant" data-tooltip="Ask assistant" tabindex="-1">
+            <svg aria-hidden="true"><use href="#icon-chat"/></svg><span class="nav-text">Ask assistant</span>
+          </button>
+          <button id="tab-order" role="tab" type="button" aria-selected="false" aria-controls="view-order" data-view="order" aria-label="Orders" data-tooltip="Orders" tabindex="-1">
+            <svg aria-hidden="true"><use href="#icon-order"/></svg><span class="nav-text">Orders</span>
+          </button>
+          <button id="tab-draft" role="tab" type="button" aria-selected="false" aria-controls="view-draft" data-view="draft" aria-label="Refunds &amp; replies" data-tooltip="Refunds &amp; replies" tabindex="-1">
+            <svg aria-hidden="true"><use href="#icon-draft"/></svg><span class="nav-text">Refunds &amp; replies</span>
+          </button>
+          <button id="tab-returns" role="tab" type="button" aria-selected="false" aria-controls="view-returns" data-view="returns" aria-label="Returns analytics" data-tooltip="Returns analytics" tabindex="-1">
+            <svg aria-hidden="true"><use href="#icon-chart"/></svg><span class="nav-text">Returns analytics</span>
+          </button>
+          <button id="tab-settings" role="tab" type="button" aria-selected="false" aria-controls="view-settings" data-view="settings" aria-label="Settings" data-tooltip="Settings" tabindex="-1"><svg aria-hidden="true"><use href="#icon-settings"/></svg><span class="nav-text">Settings</span></button>
+        </div>
+      </aside>
+      <div class="desk-content">
+        <header class="topbar">
+          <form id="global-search" class="global-search" role="search">
+            <label class="visually-hidden" for="global-order">Find an order by exact order number</label>
+            <input id="global-order" type="text" inputmode="search" placeholder="Find an order by number" maxlength="81" autocomplete="off" required>
+            <kbd aria-hidden="true">Ctrl K</kbd>
+            <button class="icon-button" type="submit" aria-label="Find order" data-tooltip="Find order"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
+          </form>
+          <div class="account">
+            <span class="staff-mark" role="img" aria-labelledby="staff-account-label">
+              <svg aria-hidden="true"><use href="#icon-profile"/></svg>
+              <span id="staff-account-label" class="visually-hidden">Staff account <strong id="staff-identity"></strong></span>
+            </span>
+            <button id="sign-out" type="button" class="secondary">Sign out</button>
+          </div>
+        </header>
+        <p id="session-status" class="status session-status" role="status"></p>
+        <main class="tools" id="main-content">
+            <header class="workspace-header">
+              <h1 id="workspace-title">Overview</h1>
+              <div id="overview-controls" class="overview-controls">
+                <div class="custom-picker" data-picker="month">
+                  <label class="visually-hidden" for="overview-period-trigger">Overview report month</label>
+                  <input id="overview-period" type="hidden" disabled>
+                </div>
+                <button class="hero-button primary" type="button" data-open-view="order">Look up an order <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+              </div>
+            </header>
+            <section id="view-overview" class="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+              <dl class="metrics" aria-label="Selected month's returns totals">
+                <div class="dashboard-card"><dt>Processed units</dt><dd id="overview-units" class="metric-value">—</dd><dd id="overview-units-change" class="metric-change">—</dd></div>
+                <div class="dashboard-card"><dt>Distinct returned SKUs</dt><dd id="overview-skus" class="metric-value">—</dd><dd id="overview-skus-change" class="metric-change">—</dd></div>
+                <div class="dashboard-card"><dt>Units without a SKU</dt><dd id="overview-blank" class="metric-value">—</dd><dd id="overview-blank-change" class="metric-change">—</dd></div>
+              </dl>
+              <div class="overview-grid">
+                <div class="overview-primary">
+                  <section class="dashboard-card overview-rank-card" aria-labelledby="ranking-heading">
+                    <div class="card-heading">
+                      <div><h2 id="ranking-heading">Top returned SKUs</h2><p id="overview-month" class="muted">Store-local reporting month</p></div>
+                      <button type="button" class="text-button small-button" data-open-view="returns" data-overview-month>View report <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                    </div>
+                    <div id="overview-status" class="activity" aria-live="polite"></div>
+                    <div id="overview-ranking" class="overview-ranking"></div>
+                    <p id="overview-share-note" class="muted" hidden>Share includes all processed units, including units without a SKU.</p>
+                    <p id="overview-coverage" class="muted" hidden></p>
+                  </section>
+                  <section class="dashboard-card priority-card" aria-labelledby="priority-heading">
+                    <h2 id="priority-heading" tabindex="-1">Priority queries</h2>
+                    <ul id="priority-list" class="priority-list" aria-live="polite"></ul>
+                  </section>
+                </div>
+                <div class="overview-side">
+                  <section class="dashboard-card overview-trend-card" aria-labelledby="overview-trend-heading">
+                    <h2 id="overview-trend-heading">Returns trend</h2>
+                    <p class="muted">Processed units by return creation day · Last 7 days</p>
+                    <div id="overview-trend" class="overview-trend"></div>
+                    <div id="overview-trend-status" class="activity" aria-live="polite"></div>
+                  </section>
+                  <section class="dashboard-card overview-actions" aria-labelledby="actions-heading">
+                    <h2 id="actions-heading">Quick actions</h2>
+                    <div class="overview-action-row">
+                      <button class="secondary" type="button" data-open-view="copilot"><svg aria-hidden="true"><use href="#icon-chat"/></svg>Ask assistant</button>
+                      <button class="secondary" type="button" data-open-view="draft"><svg aria-hidden="true"><use href="#icon-draft"/></svg>Prepare a refund draft</button>
+                      <button class="secondary" type="button" data-open-view="settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Store settings</button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+            <section id="view-copilot" role="tabpanel" aria-labelledby="tab-copilot" tabindex="0" hidden>
+              <div class="dashboard-card">
+                <form class="query" id="copilot-form">
+                  <label for="question">Your question</label>
+                  <textarea id="question" rows="3" maxlength="600" placeholder="Ask about one order or one report month" required></textarea>
+                  <div class="card-heading assistant-actions">
+                    <div class="suggestions">
+                      <button class="example-row" type="button" data-fill="question" data-value="Draft a refund reply">Draft a refund reply</button>
+                      <button class="example-row" type="button" data-fill="question" data-value="Most returned SKUs this month">Most returned SKUs this month</button>
+                    </div>
+                    <button class="primary" type="submit">Ask assistant <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  </div>
+                </form>
+                <div class="activity" id="copilot-activity" aria-live="polite"></div>
+              </div>
+              <div id="copilot-result" class="result dashboard-card" hidden></div>
+            </section>
+
+            <section id="view-order" role="tabpanel" aria-labelledby="tab-order" tabindex="0" hidden>
+              <div class="dashboard-card">
+              <div class="view-heading">
+                <h2>Order lookup</h2>
+                <p>Find payment, fulfillment, and tracking for one order.</p>
+              </div>
+              <form class="query" id="order-form">
+                <label for="order-name">Order name</label>
+                <div class="inline-fields">
+                  <input id="order-name" type="text" autocapitalize="none" autocomplete="off" maxlength="81" placeholder="Enter the exact order name" required>
+                  <button class="primary" type="submit">Look up order</button>
+                </div>
+              </form>
+              <div class="activity" id="order-activity" aria-live="polite"></div>
+              </div>
+              <div id="order-result" class="result dashboard-card" hidden></div>
+            </section>
+
+            <section id="view-draft" role="tabpanel" aria-labelledby="tab-draft" tabindex="0" hidden>
+              <div class="draft-workspace">
+                <section class="dashboard-card" aria-labelledby="draft-request-heading">
+              <div class="view-heading">
+                <h2 id="draft-request-heading">Request details</h2>
+                <p class="muted">Enter an exact order number and choose a tone.</p>
+              </div>
+              <form class="query" id="draft-form">
+                <div class="draft-fields">
+                  <div>
+                    <label for="draft-order">Order name</label>
+                    <input id="draft-order" type="text" autocapitalize="none" autocomplete="off" maxlength="81" placeholder="Enter the exact order name" required>
+                  </div>
+                  <div class="custom-picker" data-picker="tone">
+                    <label for="draft-style-trigger">Tone</label>
+                    <input id="draft-style" type="hidden" value="neutral">
+                  </div>
+                  <button class="primary" type="submit">Generate</button>
+                </div>
+              </form>
+                  <div class="draft-summary">
+                    <h3>Order summary</h3>
+                    <p id="draft-summary-empty" class="muted">Find an order to see its status here.</p>
+                    <div class="activity" id="draft-summary-activity" aria-live="polite"></div>
+                    <div id="draft-summary"></div>
+                  </div>
+                </section>
+                <section class="dashboard-card draft-editor-card" aria-labelledby="draft-editor-heading">
+                  <h2 id="draft-editor-heading">Reply draft</h2>
+                  <p class="muted">Review and edit the draft before copying. Flowxy does not send replies or issue refunds.</p>
+                  <p id="draft-empty" class="draft-empty muted">Generate a draft to start writing.</p>
+                  <div class="activity" id="draft-activity" aria-live="polite"></div>
+                  <div id="draft-result" class="result" hidden></div>
+                </section>
+              </div>
+            </section>
+
+            <section id="view-returns" role="tabpanel" aria-labelledby="tab-returns" tabindex="0" hidden>
+              <div class="dashboard-card returns-controls">
+                <form class="query" id="returns-form">
+                  <label for="returns-month-trigger">Report month</label>
+                  <div class="inline-fields">
+                    <div class="custom-picker" data-picker="month">
+                      <input id="returns-month" type="hidden">
+                    </div>
+                    <button class="primary" type="submit">View report</button>
+                  </div>
+                </form>
+                <p class="muted">Processed units grouped by return creation month in the store timezone.</p>
+                <div class="activity" id="returns-activity" aria-live="polite"></div>
+              </div>
+              <div id="returns-result" class="result dashboard-card return-report" hidden></div>
+            </section>
+            <section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
+              <div class="settings-grid">
+                <section class="store dashboard-card" aria-labelledby="store-heading">
+                  <div class="card-heading">
+                    <h2 id="store-heading">Shopify connection</h2>
+                    <button id="check-connection" class="secondary small-button" type="button"><svg aria-hidden="true"><use href="#icon-refresh"/></svg>Check connection</button>
+                  </div>
+                  <p id="shop-name" class="shop-name">Loading store…</p>
+                  <p id="shop-domain" class="muted" hidden></p>
+                  <dl class="store-details">
+                    <div><dt>Data source</dt><dd id="settings-source"><span class="mode badge" id="store-mode" aria-live="polite">Checking store</span></dd></div>
+                    <div><dt>Store timezone</dt><dd id="store-timezone">—</dd></div>
+                    <div id="store-order-access" hidden><dt>Shopify order access</dt><dd id="store-order-window"></dd></div>
+                    <div id="store-scope-row" hidden><dt>Installed access scopes</dt><dd id="store-scopes"></dd></div>
+                  </dl>
+                  <div class="activity store-activity" id="store-activity" aria-live="polite"></div>
+                </section>
+                <section class="dashboard-card" aria-labelledby="history-heading">
+                  <h2 id="history-heading">Returns snapshot coverage</h2>
+                  <p id="store-history" class="muted">—</p>
+                  <dl class="store-details returns-refresh-details">
+                    <div><dt>Last returns refresh</dt><dd id="last-returns-refresh">—</dd></div>
+                  </dl>
+                  <button id="refresh" type="button" class="secondary" disabled><svg aria-hidden="true"><use href="#icon-refresh"/></svg><span id="refresh-label">Refresh returns</span></button>
+                  <h3 class="recent-reports-title">Recent saved reports</h3>
+                  <p id="saved-reports-empty" class="muted">No saved months yet.</p>
+                  <ul id="saved-reports" class="saved-reports"></ul>
+                </section>
+              </div>
+            </section>
+        </main>
+      </div>
+      <dialog id="order-drawer" class="drawer" aria-labelledby="order-drawer-title">
+        <div class="drawer-header">
+          <h2 id="order-drawer-title">Order details</h2>
+          <form method="dialog"><button class="icon-button" type="submit" aria-label="Close order details" data-tooltip="Close order details"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+        </div>
+        <div id="order-drawer-body" class="drawer-body"></div>
+      </dialog>
+      <dialog id="draft-confirm" class="modal" aria-labelledby="draft-confirm-title">
+        <h2 id="draft-confirm-title">Replace your draft edits?</h2>
+        <p>Generating a draft will replace the text you edited if it succeeds.</p>
+        <form method="dialog" class="query-actions">
+          <button class="secondary" value="cancel" autofocus>Keep edits</button>
+          <button class="primary" value="replace">Replace draft</button>
+        </form>
+      </dialog>
+      <dialog id="priority-dialog" class="modal priority-dialog" aria-labelledby="priority-title" aria-describedby="priority-description priority-guidance">
+        <div class="card-heading">
+          <h2 id="priority-title"></h2>
+          <form method="dialog"><button class="icon-button" type="submit" aria-label="Close priority query"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+        </div>
+        <p id="priority-description"></p>
+        <p id="priority-guidance" class="muted"></p>
+        <div class="query-actions">
+          <button id="priority-manual" class="secondary" type="button" autofocus>Review manually</button>
+          <button id="priority-assistant" class="primary" type="button">Ask assistant <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </div>
+      </dialog>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </div>
+    <div id="announcer" class="visually-hidden" role="status"></div>
+    <div id="app-tooltip" class="app-tooltip" role="tooltip" hidden></div>
+    <div id="app-context-menu" class="picker-popover app-context-menu" role="menu" aria-label="Context actions" hidden></div>
+  </body>
+</html>

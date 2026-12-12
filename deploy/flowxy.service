@@ -1,0 +1,22 @@
+[Unit]
+Description=Flowxy Shopify operations desk
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=flowxy
+Group=flowxy
+WorkingDirectory=/srv/flowxy
+ExecStart=/usr/bin/node --env-file=/srv/flowxy/.env /srv/flowxy/src/index.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/flowxy/data
+
+[Install]
+WantedBy=multi-user.target
